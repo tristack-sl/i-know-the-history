@@ -1,6 +1,6 @@
 "use client";
-export const dynamic = "force-dynamic";
-import React, { useEffect, useMemo, useState } from "react";
+
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getBriefBySlug, STARTER_BRIEFS } from "@/lib/starterBriefs";
@@ -9,7 +9,7 @@ type ReadingDepth = "snapshot" | "standard" | "deep";
 
 const SAVED_STORAGE_KEY = "ikth_saved_brief_slugs";
 
-export default function BriefDetailPage() {
+function BriefDetailContent() {
   const params = useParams<{ slug: string }>();
   const slug = typeof params?.slug === "string" ? params.slug : "";
 
@@ -350,5 +350,19 @@ export default function BriefDetailPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function BriefDetailPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-5xl px-6 py-16">
+          <p className="text-sm text-[#94A3B8]">Loading story brief...</p>
+        </main>
+      }
+    >
+      <BriefDetailContent />
+    </Suspense>
   );
 }
